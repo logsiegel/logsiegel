@@ -139,6 +139,15 @@ Logsiegel is tamper-*evident*, not tamper-*proof*. Precisely:
   actions must pass through.
 - **Timestamps are the operator's claims** until checkpoints are
   co-signed by an external witness.
+- **Signatures are Ed25519 only.** Ed25519 is an elliptic-curve scheme,
+  the class (with RSA) that post-quantum migration replaces; in December
+  2026 [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+  and the [BSI](https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html)
+  urged a faster move, while seeing no immediate, widespread threat. The
+  hash chain and Merkle tree (SHA-256) are outside that class. A checkpoint
+  has to hold for the whole retention period: if a signature scheme falls
+  later, only checkpoints distributed or anchored externally before that
+  keep their value, so distribute early.
 
 ## Status
 
@@ -157,10 +166,12 @@ agrees with the Python reference on every test vector. 57 tests.
 Roadmap: agent-action taxonomy (tool calls, delegation, value flows, human
 intervention) with OTel GenAI span semantics, mandate binding to verifiable
 credentials / eID ecosystems, independent witness co-signing (C2SP-style
-checkpoints), browser verification of whole trails and dossiers with
-timeline and mandate status (today the browser verifier checks single
-receipts), retention policy engine, TypeScript SDK, mapping to emerging
-logging standards (EU AI Act Art. 12, prEN 18229-1, ISO/IEC 24970).
+checkpoints), algorithm field and multiple signatures per checkpoint with
+a second, hash-based signature (SLH-DSA, FIPS 205), browser verification
+of whole trails and dossiers with timeline and mandate status (today the
+browser verifier checks single receipts), retention policy engine,
+TypeScript SDK, mapping to emerging logging standards (EU AI Act Art. 12,
+prEN 18229-1, ISO/IEC 24970).
 
 ## Maintainers
 
